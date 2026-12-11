@@ -1,5 +1,7 @@
 import React from 'react'
+import { EnquiriesAdminPage } from '../pages/ContentPages'
+import type { Navigate } from '../shared/site'
 
-export default function Screen() {
-  return <div data-mp-placeholder className="min-h-screen w-full bg-slate-50" />
+export default function EnquiriesAdmin(props: { onNavigate?: Navigate }) {
+  return <EnquiriesAdminPage {...props} />
 }
