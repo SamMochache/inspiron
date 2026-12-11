@@ -1,7 +1,8 @@
 import React from 'react'
 import { SiteShell, PageHero, CtaBand } from '../shared/components/Sections'
-import { Container, Heading, Marker, Photo } from '../shared/components/Primitives'
+import { Container, Heading, Marker, Photo, DemoTag } from '../shared/components/Primitives'
 import { ProcessTimeline } from '../shared/components/ProcessTimeline'
+import { DEMO_PROJECTS } from '../shared/projects'
 import { COMPANY, IMG, type Navigate } from '../shared/site'
 
 type PageProps = { onNavigate?: Navigate }
@@ -49,7 +50,21 @@ export function ProjectsPage({ onNavigate = noop }: PageProps) {
   return (
     <SiteShell current="projects" onNavigate={onNavigate}>
       <PageHero crumb="Projects" title="A portfolio built on real work." lede="Every installation and service engagement deserves a clear record of its requirements, technical scope and outcome. Verified company projects will be published here as approved case studies become available." onNavigate={onNavigate} />
-      <Container className="pb-20 sm:pb-28" />
+      <Container className="pb-20 sm:pb-28">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4"><Marker n="01" label="Project experience" /><DemoTag>Illustrative layouts — not completed projects</DemoTag></div>
+        <div className="grid gap-10 md:grid-cols-2">
+          {DEMO_PROJECTS.map((project, i) => (
+            <article key={project.id} className="border-t border-hairline pt-5">
+              <Photo src={project.image} alt={`Illustrative image for ${project.title}`} ratio="aspect-[16/10]" />
+              <div className="mt-6 flex items-center justify-between gap-4"><span className="font-sans text-xs text-mineral">{project.category}</span><span className="font-sans text-[10px] uppercase tracking-wider text-mineral">Example {String(i + 1).padStart(2, '0')}</span></div>
+              <h2 className="mt-3 font-display text-2xl font-light tracking-tight sm:text-3xl">{project.title}</h2>
+              <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-ink-soft">{project.summary}</p>
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-hairline pt-4">{project.details.map(([label, value]) => <div key={label}><dt className="font-sans text-xs text-mineral">{label}</dt><dd className="mt-1 font-sans text-sm text-graphite">{value}</dd></div>)}</dl>
+            </article>
+          ))}
+        </div>
+        <p className="mt-10 border-l-2 border-mineral pl-4 font-sans text-sm leading-relaxed text-ink-soft">These entries demonstrate the intended case-study format only. They are not representations of work completed by Empowered Technologies Limited. Replace them with approved project photographs, locations, scopes and outcomes before publication as company references.</p>
+      </Container>
       <CtaBand onNavigate={onNavigate} title="Discuss a project of your own." body="Share the property type, equipment and outcome you are looking for." cta="Start a project enquiry" />
     </SiteShell>
   )
