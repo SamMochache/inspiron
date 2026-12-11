@@ -4,10 +4,10 @@ import { Container, Heading, Photo, Marker, TextLink, Reveal } from '../shared/c
 import { Faq, FAQ } from '../shared/components/Faq'
 import { IMG, type Navigate } from '../shared/site'
 
-type Props = Partial<typeof args> & { onNavigate?: Navigate }
+type Props = { headline?: string; onNavigate?: Navigate }
 
 export default function Residential(props: Props) {
-  const { headline, onNavigate = () => {} } = { ...args, ...props }
+  const { headline = 'Comfort, carefully considered.', onNavigate = () => {} } = { ...(typeof args === 'undefined' ? {} : args), ...props }
   return (
     <SiteShell current="residential" onNavigate={onNavigate}>
       <PageHero

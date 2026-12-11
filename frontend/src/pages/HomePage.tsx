@@ -7,10 +7,10 @@ import { Faq } from '../shared/components/Faq'
 import { DEMO_PROJECTS } from '../shared/projects'
 import { IMG, type Navigate } from '../shared/site'
 
-type Props = Partial<typeof args> & { onNavigate?: Navigate }
+type Props = { heroLayout?: string; onNavigate?: Navigate }
 
 export default function Home(props: Props) {
-  const { heroLayout, onNavigate = () => {} } = { ...args, ...props }
+  const { heroLayout, onNavigate = () => {} } = { ...(typeof args === 'undefined' ? {} : args), ...props }
   const [activeProject, setActiveProject] = useState(0)
   const project = DEMO_PROJECTS[activeProject]
 
