@@ -1,7 +1,7 @@
 import React from 'react'
 import { SiteShell, PageHero, CtaBand } from '../shared/components/Sections'
 import { Container, Heading, Marker, Photo, DemoTag } from '../shared/components/Primitives'
-import { ProcessTimeline, PROCESS } from '../shared/components/ProcessTimeline'
+import { ProcessTimeline } from '../shared/components/ProcessTimeline'
 import { DEMO_PROJECTS } from '../shared/projects'
 import { COMPANY, IMG, type Navigate } from '../shared/site'
 
