@@ -48,7 +48,7 @@ export function SiteHeader({ current, onNavigate }: { current: PageKey; onNaviga
   const isActive = (p: PageKey) => (p === 'services' ? SERVICE_PAGES.includes(current) : current === p)
 
   return (
-    <header className="sticky top-0 z-[100] border-b border-hairline bg-porcelain/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-[100] border-b border-hairline bg-porcelain/95">
       <Container className="flex h-[72px] items-center justify-between gap-6">
         <Logo onClick={() => go('home')} />
 
@@ -108,12 +108,12 @@ export function SiteHeader({ current, onNavigate }: { current: PageKey; onNaviga
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label="Open menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-primary-navigation"
             className="flex h-10 w-10 items-center justify-center border border-hairline text-graphite lg:hidden"
           >
-            <Menu className="h-5 w-5" aria-hidden />
+            {menuOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
           </button>
         </div>
       </Container>
@@ -123,13 +123,13 @@ export function SiteHeader({ current, onNavigate }: { current: PageKey; onNaviga
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Menu"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE }}
             id="mobile-primary-navigation"
-            className="fixed inset-0 z-[110] flex flex-col overflow-y-auto bg-graphite text-ivory lg:hidden"
+            className="fixed inset-0 z-[110] flex h-[100dvh] min-h-[100svh] flex-col overflow-y-auto overscroll-contain bg-graphite text-ivory lg:hidden"
           >
             <Container className="flex h-[72px] shrink-0 items-center justify-between">
               <Logo tone="light" onClick={() => go('home')} />
@@ -137,7 +137,7 @@ export function SiteHeader({ current, onNavigate }: { current: PageKey; onNaviga
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </Container>
-            <Container className="flex flex-1 flex-col pb-10 pt-6">
+            <Container className="flex min-h-0 flex-1 flex-col pb-10 pt-6">
               <nav aria-label="Mobile" className="flex flex-col">
                 {NAV.map((item, i) => (
                   <button
