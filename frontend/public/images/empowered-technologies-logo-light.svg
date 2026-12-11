@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" role="img" aria-labelledby="title desc">
+  <title id="title">Empowered Technologies</title>
+  <desc id="desc">ET monogram with snowflake and sun symbol, followed by Empowered Technologies and HVAC, refrigeration and maintenance.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#087BDF"/><stop offset="1" stop-color="#0B2D5B"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#F7931E"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M42 146 C4 122 15 75 69 39" fill="none" stroke="url(#blue)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M74 31 C155 -7 253 8 284 52" fill="none" stroke="url(#orange)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M45 158 C114 194 224 179 281 126" fill="none" stroke="#087BDF" stroke-width="7" stroke-linecap="round"/>
+    <text x="58" y="132" font-family="Manrope,Arial,sans-serif" font-size="128" font-weight="900" font-style="italic" letter-spacing="-15" fill="url(#blue)">ET</text>
+    <g transform="translate(267 100)" stroke="#0B2D5B" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M-17 -35 V35 M-47 0 H13 M-38 -21 L4 21 M-38 21 L4 -21"/>
+      <path d="M-17 -35 l-8 9 M-17 -35 l8 9 M-17 35 l-8 -9 M-17 35 l8 -9 M-47 0 l11 -5 M-47 0 l11 5 M13 0 l-11 -5 M13 0 l-11 5 M-38 -21 l12 2 M-38 -21 l2 12 M4 21 l-12 -2 M4 21 l-2 -12 M-38 21 l12 -2 M-38 21 l2 -12 M4 -21 l-12 2 M4 -21 l-2 12"/>
+    </g>
+    <path d="M267 60 A40 40 0 0 1 267 140" fill="none" stroke="url(#orange)" stroke-width="8" stroke-linecap="round"/>
+    <g stroke="#F7931E" stroke-width="5" stroke-linecap="round">
+      <path d="M310 62 V48 M310 152 V138 M352 100 H338 M282 100 H268 M340 70 l10 -10 M280 130 l-10 10 M340 130 l10 10 M280 70 l-10 -10"/>
+    </g>
+  </g>
+  <path d="M375 24 V166" stroke="#E8E3D9" stroke-width="2"/>
+  <g fill="#F8F6F1">
+    <text x="414" y="91" font-family="Manrope,Arial,sans-serif" font-size="63" font-weight="800" letter-spacing="-2">EMPOWERED</text>
+    <text x="418" y="137" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="500" letter-spacing="12">TECHNOLOGIES</text>
+  </g>
+  <path d="M415 177 H474 M829 177 H886" stroke="#B4AB9B" stroke-width="2"/>
+  <text x="493" y="184" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="2.2" fill="#E8E3D9">HVAC</text>
+  <circle cx="556" cy="177" r="3.5" fill="#F7931E"/>
+  <text x="572" y="184" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="1.5" fill="#E8E3D9">REFRIGERATION</text>
+  <circle cx="741" cy="177" r="3.5" fill="#F7931E"/>
+  <text x="757" y="184" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="1.4" fill="#E8E3D9">MAINTENANCE</text>
+</svg>
