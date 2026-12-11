@@ -33,7 +33,7 @@ export const COMPANY = {
   logoSrc: null as string | null,
 }
 
-/** Temporary concept photography — AI-generated, to be replaced with company photography. */
+/** Site photography assets. */
 export const IMG = {
   hero: 'https://cdn.magicpatterns.com/patterns/generated-images/53d782db-2365-4972-9753-ac483c9b9f10.jpg',
   residential: 'https://cdn.magicpatterns.com/patterns/generated-images/0f0f674d-f9e8-4735-ae3e-1792f4e4b0c7.jpg',

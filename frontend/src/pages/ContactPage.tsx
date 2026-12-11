@@ -29,7 +29,7 @@ export default function Contact(props: Props) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'accepted' | 'unavailable' | 'failed'>(
     state === 'accepted' ? 'accepted' : state === 'backend-unavailable' ? 'unavailable' : 'idle',
   )
-  const [reference, setReference] = useState(state === 'accepted' ? 'ET-DEMO-0001' : '')
+  const [reference, setReference] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
 
   const set = <K extends keyof Enquiry>(k: K, v: Enquiry[K]) => {

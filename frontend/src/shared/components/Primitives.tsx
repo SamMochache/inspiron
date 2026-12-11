@@ -121,7 +121,7 @@ export function Photo({
   alt,
   className = '',
   ratio = 'aspect-[4/5]',
-  caption = true,
+  caption = false,
 }: {
   src: string
   alt: string

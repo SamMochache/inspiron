@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import type { PageKey } from './site'
 
-const SITE_NAME = 'Empowered Technologies Limited'
+const SITE_NAME = 'Empowered Technologies'
 const DEFAULT_IMAGE = '/images/empowered-technologies-logo.svg'
 
 type SeoEntry = { title: string; description: string; path: string; robots?: string }
@@ -72,9 +72,11 @@ export function usePageSeo(page: PageKey) {
         '@type': 'Organization',
         '@id': `${origin}/#organization`,
         name: SITE_NAME,
+        legalName: 'Empowered Technologies Limited',
         url: origin,
         logo: new URL(DEFAULT_IMAGE, origin).toString(),
         sameAs: ['https://www.instagram.com/fyxtech/'],
+        address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
         areaServed: [{ '@type': 'City', name: 'Nairobi' }, { '@type': 'Country', name: 'Kenya' }],
         knowsAbout: ['Heating, ventilation and air conditioning', 'Air conditioning', 'Refrigeration', 'Technical maintenance'],
       },
