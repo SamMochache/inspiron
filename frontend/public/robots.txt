@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /enquiries
+Disallow: /api/
+Disallow: /admin/
+Disallow: /staff/
+Disallow: /private/
+
+Sitemap: https://[YOUR-PRODUCTION-DOMAIN]/sitemap.xml

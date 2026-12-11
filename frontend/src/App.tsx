@@ -6,6 +6,7 @@ import ResidentialPage from './pages/ResidentialPage'
 import CommercialPage from './pages/CommercialPage'
 import ServiceDetailPage from './pages/ServiceDetailPage'
 import ContactPage from './pages/ContactPage'
+import { usePageSeo } from './shared/seo'
 import type { Navigate, PageKey } from './shared/site'
 
 const ROUTES: Record<string, PageKey> = {
@@ -24,12 +25,13 @@ const PATHS: Record<PageKey, string> = {
 export default function App() {
   const [path, setPath] = useState(() => window.location.pathname.replace(/\/$/, '') || '/')
   const [customer, setCustomer] = useState<'residential' | 'commercial' | ''>('')
+  const page = ROUTES[path] ?? 'home'
+  usePageSeo(page)
   useEffect(() => {
     const onPopState = () => setPath(window.location.pathname.replace(/\/$/, '') || '/')
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
-  const page = ROUTES[path] ?? 'home'
   const navigate: Navigate = (next, options) => {
     if (options?.customer) setCustomer(options.customer)
     else if (next === 'residential' || next === 'commercial') setCustomer(next)
