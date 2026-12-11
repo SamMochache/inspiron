@@ -121,13 +121,11 @@ export function Photo({
   alt,
   className = '',
   ratio = 'aspect-[4/5]',
-  caption = false,
 }: {
   src: string
   alt: string
   className?: string
   ratio?: string
-  caption?: boolean
 }) {
   const reduce = useReducedMotion()
   return (
@@ -142,11 +140,6 @@ export function Photo({
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.3, ease: EASE }}
       />
-      {caption && (
-        <figcaption className="absolute bottom-2 left-2 bg-porcelain/90 px-2 py-1 font-sans text-[10px] font-medium text-ink-soft">
-          Temporary concept image
-        </figcaption>
-      )}
     </figure>
   )
 }
