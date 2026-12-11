@@ -4,11 +4,11 @@ import { Container, Heading, Photo, Marker, TextLink } from '../shared/component
 import { Faq, FAQ } from '../shared/components/Faq'
 import { IMG, type Navigate, type PageKey } from '../shared/site'
 
-type Props = Partial<typeof args> & { onNavigate?: Navigate }
+type Props = { service?: string; audience?: 'residential' | 'commercial'; onNavigate?: Navigate }
 
 /** One template for HVAC, Refrigeration and Maintenance — the `service` arg picks the page. */
 export default function ServiceDetail(props: Props) {
-  const { service, audience, onNavigate = () => {} } = { ...args, ...props }
+  const { service, audience, onNavigate = () => {} } = { ...(typeof args === 'undefined' ? {} : args), ...props }
   const s = CONTENT[service as keyof typeof CONTENT] ?? CONTENT.hvac
   const forBusiness = audience === 'commercial'
   const others = (Object.keys(CONTENT) as (keyof typeof CONTENT)[]).filter((k) => k !== service)

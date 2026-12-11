@@ -1,25 +1,8 @@
-# Inspiron — Empowered Technologies website
+# Empowered Technologies website
 
-Inspiron is the source repository for the corporate website of **Empowered Technologies Limited**, a technical services business focused on heating, ventilation, air-conditioning (HVAC), refrigeration and maintenance for residential and commercial environments.
+Corporate website for **Empowered Technologies Limited**, presenting residential and commercial HVAC, refrigeration and technical maintenance services.
 
-The project is intended to communicate the company's services clearly, help homeowners and business customers find the right service pathway, and provide a considered route to request an assessment or quotation.
-
-## Product direction
-
-The website uses an architectural-luxury visual direction: calm editorial layouts, generous whitespace, restrained limestone and graphite tones, precise typography and technical imagery. The company's supplied logo remains a separate brand asset and should be used unchanged. The website palette is a distinct design decision and remains provisional until approved.
-
-The information architecture is organised around the customer journey:
-
-- **Understand the company:** Home and About.
-- **Choose the service context:** Residential or Commercial.
-- **Explore technical capabilities:** HVAC, Refrigeration and Maintenance.
-- **Build confidence:** Process and Projects.
-- **Take action:** Contact & Quote.
-- **Support transparency:** Privacy Policy.
-
-## Getting started
-
-See [frontend/README.md](frontend/README.md) for the complete setup, scripts, routes, technology inventory and publication checklist.
+## Run locally
 
 ```bash
 cd frontend
@@ -27,29 +10,68 @@ npm install
 npm run dev
 ```
 
-## Technology at a glance
+Open the local URL printed by Vite. The root route (`/`) is the actual homepage.
 
-React 18, TypeScript 5, Vite 8, Tailwind CSS 4, Framer Motion and Lucide React. The current implementation is a frontend-only, multi-page Vite application. No production enquiry backend, database, authentication or notification service is configured yet.
+## Technology
 
-## Repository map
+- React 18 and TypeScript 5
+- Vite 8
+- Tailwind CSS 4 (Vite plugin)
+- Framer Motion
+- Lucide React
+- React Router DOM is available in the dependency set; the current app uses a small history-aware route controller.
 
-- `frontend/pages/` — HTML entry documents for the multi-page site.
-- `frontend/src/pages/` — reusable React page implementations.
-- `frontend/src/shared/components/` — shared navigation, footer, layout, content primitives and process timeline.
-- `frontend/src/shared/` — company configuration, navigation, enquiry contract and demonstration portfolio data.
-- `frontend/src/*.frame/` — generated Magic Patterns adapters retained to keep the visual design workflow available.
-- `docs/PROJECT-STRUCTURE.md` — architecture decisions and future implementation boundaries.
+## Project structure
 
-## Development principles
+```text
+inspiron/
+├── README.md
+├── docs/
+│   └── PROJECT-STRUCTURE.md
+└── frontend/
+    ├── index.html
+    ├── package.json
+    ├── vite.config.ts
+    └── src/
+        ├── App.tsx
+        ├── main.tsx
+        ├── pages/
+        │   ├── HomePage.tsx
+        │   ├── AboutPage.tsx       # ContentPages.tsx exports AboutPage
+        │   ├── ServicesPage.tsx
+        │   ├── ResidentialPage.tsx
+        │   ├── CommercialPage.tsx
+        │   ├── ServiceDetailPage.tsx
+        │   ├── ContactPage.tsx
+        │   └── ContentPages.tsx    # Projects, Process, Privacy and Enquiries
+        ├── shared/
+        │   ├── components/
+        │   ├── site.ts
+        │   ├── projects.ts
+        │   └── enquiry.ts
+        └── styles/
+            └── index.css
+```
 
-1. Keep page content and reusable UI separate.
-2. Keep company facts in one verified configuration source.
-3. Never invent company contact details, certifications, clients, testimonials or project outcomes.
-4. Clearly label demonstration content and temporary concept imagery.
-5. Do not imply an enquiry was sent or stored until a working backend confirms it.
-6. Build staff tools only with server-side authentication and authorisation; hiding a route is not access control.
-7. Keep changes on feature branches and submit them through pull requests.
+## How the site was assembled
 
-## Status
+The visual direction and page concepts were first explored as generated design frames. The production implementation has since been moved into a conventional React application: page components live in `src/pages`, reusable interface elements live in `src/shared/components`, shared content/configuration lives in `src/shared`, and global design tokens/styles live in `src/styles`. The generated frame/prototype runtime is not part of the application entry point or production source structure.
 
-The site has a working visual foundation and distinct customer-facing page prototypes. The About, Projects, Process, Privacy and Enquiries Admin screens have been completed as frontend experiences, with explicit boundaries where company verification, legal review or backend implementation is still required.
+The application starts at `src/main.tsx`, renders `App.tsx`, and defaults to the homepage at `/`. Page navigation uses readable paths such as `/about`, `/services`, `/residential`, `/commercial`, `/projects` and `/contact`.
+
+## Content and production readiness
+
+- Keep the supplied company logo unchanged; the website palette is separate and remains provisional until approved.
+- Replace concept imagery with approved company photography.
+- Replace illustrative portfolio examples with verified work and approved client permissions.
+- Confirm the company's contact details and service coverage.
+- The privacy page is a publication draft and requires company/legal review.
+- The enquiry form has no configured production API. Do not treat a browser-side interaction as a delivered or stored enquiry.
+- The staff enquiries screen is a readiness notice, not a functioning authenticated admin system.
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```

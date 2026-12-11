@@ -14,13 +14,13 @@ import {
 } from '../shared/enquiry'
 import { COMPANY, type Navigate } from '../shared/site'
 
-type Props = Partial<typeof args> & { onNavigate?: Navigate; customer?: 'residential' | 'commercial' | '' }
+type Props = { state?: 'accepted' | 'backend-unavailable'; startStep?: number; onNavigate?: Navigate; customer?: 'residential' | 'commercial' | '' }
 
 const STEPS = ['Customer', 'Service', 'Requirement', 'Your details']
 const EASE = [0.23, 1, 0.32, 1] as const
 
 export default function Contact(props: Props) {
-  const { state, startStep, customer: presetCustomer, onNavigate = () => {} } = { ...args, ...props }
+  const { state, startStep = 0, customer: presetCustomer, onNavigate = () => {} } = { ...(typeof args === 'undefined' ? {} : args), ...props }
   const reduce = useReducedMotion()
   const [step, setStep] = useState(Math.min(Math.max(startStep, 0), 3))
   const [data, setData] = useState<Enquiry>({ ...EMPTY_ENQUIRY, customer: presetCustomer || '' })
