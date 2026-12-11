@@ -14,6 +14,20 @@ export function SiteHeader({ current, onNavigate }: { current: PageKey; onNaviga
   const servicesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (!menuOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
     if (!servicesOpen) return
     const close = (e: MouseEvent | KeyboardEvent) => {
       if (e instanceof KeyboardEvent ? e.key === 'Escape' : !servicesRef.current?.contains(e.target as Node)) setServicesOpen(false)
@@ -34,7 +48,7 @@ export function SiteHeader({ current, onNavigate }: { current: PageKey; onNaviga
   const isActive = (p: PageKey) => (p === 'services' ? SERVICE_PAGES.includes(current) : current === p)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-porcelain/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-[100] border-b border-hairline bg-porcelain/95 backdrop-blur-sm">
       <Container className="flex h-[72px] items-center justify-between gap-6">
         <Logo onClick={() => go('home')} />
 
@@ -93,9 +107,10 @@ export function SiteHeader({ current, onNavigate }: { current: PageKey; onNaviga
           </button>
           <button
             type="button"
-            onClick={() => setMenuOpen(true)}
+            onClick={() => setMenuOpen((open) => !open)}
             aria-label="Open menu"
             aria-expanded={menuOpen}
+            aria-controls="mobile-primary-navigation"
             className="flex h-10 w-10 items-center justify-center border border-hairline text-graphite lg:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden />
@@ -113,7 +128,8 @@ export function SiteHeader({ current, onNavigate }: { current: PageKey; onNaviga
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-graphite text-ivory lg:hidden"
+            id="mobile-primary-navigation"
+            className="fixed inset-0 z-[110] flex flex-col overflow-y-auto bg-graphite text-ivory lg:hidden"
           >
             <Container className="flex h-[72px] shrink-0 items-center justify-between">
               <Logo tone="light" onClick={() => go('home')} />
