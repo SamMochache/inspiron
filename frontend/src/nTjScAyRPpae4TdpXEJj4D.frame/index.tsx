@@ -1,5 +1,7 @@
 import React from 'react'
+import { ProjectsPage } from '../pages/ContentPages'
+import type { Navigate } from '../shared/site'
 
-export default function Screen() {
-  return <div data-mp-placeholder className="min-h-screen w-full bg-slate-50" />
+export default function Projects(props: { onNavigate?: Navigate }) {
+  return <ProjectsPage {...props} />
 }
