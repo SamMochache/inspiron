@@ -26,7 +26,7 @@ export default function Home(props: Props) {
             </h1>
             <div className="lg:col-span-4 lg:pb-3">
               <p className="max-w-sm font-sans text-base leading-relaxed text-ink-soft sm:text-lg">
-                Professional HVAC, refrigeration and maintenance solutions for the spaces where people live and businesses operate.
+                Home appliance sales and repairs, alongside HVAC, refrigeration and technical maintenance for homes and businesses.
               </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
                 <Button onClick={() => onNavigate('contact')}>Discuss Your Project</Button>
@@ -58,7 +58,41 @@ export default function Home(props: Props) {
         </Container>
       </section>
 
-      {/* 02 — PATHWAYS */}
+      {/* 02 — HOME APPLIANCES */}
+      <section aria-labelledby="appliances-title" className="border-y border-hairline bg-limestone">
+        <Container className="py-20 sm:py-28">
+          <Marker n="02" label="Home appliances" />
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Heading size="lg" className="max-w-3xl">
+                <span id="appliances-title">The appliances your home depends on.</span>
+              </Heading>
+              <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink-soft">
+                Explore home-appliance options or get help when an appliance needs attention. Our appliance offering includes refrigerators and freezers, with sales and repair enquiries welcome.
+              </p>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <ul className="border-t border-hairline">
+                {[
+                  ['Appliance sales', 'Ask about available household appliance options.'],
+                  ['Fault diagnosis and repairs', 'Tell us what is happening and arrange an assessment.'],
+                  ['Refrigerators and freezers', 'Support for everyday domestic cooling appliances.'],
+                ].map(([title, body]) => (
+                  <li key={title} className="border-b border-hairline py-4">
+                    <h3 className="font-display text-lg">{title}</h3>
+                    <p className="mt-1 font-sans text-sm leading-relaxed text-ink-soft">{body}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6">
+                <Button onClick={() => onNavigate('contact')}>Enquire about an appliance</Button>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 03 — PATHWAYS */}
       <section aria-label="Customer pathways" className="pt-24 sm:pt-32">
         <Container>
           <Marker n="02" label="Two ways in" />
@@ -235,7 +269,6 @@ export default function Home(props: Props) {
                     transition={{ duration: 0.25, ease: 'easeOut' }}
                   />
                 </AnimatePresence>
-                <span className="absolute bottom-2 left-2 bg-porcelain/90 px-2 py-1 font-sans text-[10px] font-medium text-ink-soft">Temporary concept image</span>
               </div>
             </div>
             <ul className="lg:col-span-5">
