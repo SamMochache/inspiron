@@ -58,90 +58,131 @@ export default function Home(props: Props) {
         </Container>
       </section>
 
-      {/* 02 — HOME APPLIANCES */}
-      <section aria-labelledby="appliances-title" className="border-y border-hairline bg-limestone">
+      {/* 02 — BRAND STATEMENT */}
+      <section aria-label="Empowered Technologies brand statement" className="relative isolate overflow-hidden bg-[#0B2D5B] text-white">
+        <div className="absolute inset-0 -z-20">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover opacity-35"
+          />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061A35] via-[#0B2D5B]/95 to-[#0B2D5B]/45" />
+        <Container className="py-20 sm:py-28 lg:py-32">
+          <div className="max-w-5xl">
+            <div className="flex items-center gap-4">
+              <span className="h-px w-12 bg-[#F7931E]" />
+              <span className="font-sans text-xs uppercase tracking-[0.24em] text-white/75">Empowered Technologies</span>
+            </div>
+            <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-center">
+              <div className="font-display text-[5.5rem] font-semibold leading-none tracking-[-0.08em] text-white sm:text-[8rem] lg:text-[10rem]">ET</div>
+              <div className="hidden h-28 w-px bg-white/45 lg:block" />
+              <div className="max-w-3xl">
+                <h2 className="font-display text-4xl font-semibold uppercase leading-[0.98] tracking-[0.035em] sm:text-6xl lg:text-7xl">Empowered<br />Technologies</h2>
+                <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-sans text-sm font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-base">
+                  <span>HVAC</span><span className="text-[#F7931E]">•</span>
+                  <span>Refrigeration</span><span className="text-[#F7931E]">•</span>
+                  <span>Maintenance</span>
+                </p>
+              </div>
+            </div>
+            <p className="mt-10 max-w-2xl font-sans text-lg italic leading-relaxed text-white/85 sm:text-xl">
+              Engineering better comfort. Building a more efficient tomorrow.
+            </p>
+          </div>
+        </Container>
+        <div className="h-2 bg-gradient-to-r from-[#007BFF] via-[#0B2D5B] to-[#F7931E]" />
+      </section>
+
+      {/* 03 — HOME APPLIANCES */}
+      <section aria-labelledby="appliances-title" className="bg-[#F5F7FA]">
         <Container className="py-20 sm:py-28">
-          <Marker n="02" label="Home appliances" />
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <Heading size="lg" className="max-w-3xl">
-                <span id="appliances-title">Everyday essentials. Carefully chosen.</span>
+          <Marker n="03" label="Home appliances" />
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#007BFF]">For the everyday home</p>
+              <Heading size="lg" className="mt-4 max-w-4xl">
+                <span id="appliances-title">The appliances that make a house work.</span>
               </Heading>
-              <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink-soft">
-                From keeping food fresh to making daily routines easier, explore household appliance options and get practical help when something stops working. Refrigerators and freezers are part of our confirmed appliance focus.
+              <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink-soft sm:text-lg">
+                Explore household appliances and get dependable help when something needs attention. From refrigeration to laundry and kitchen essentials, talk to our team about what you need.
               </p>
             </div>
-            <div className="lg:col-span-4 lg:col-start-9">
-              <p className="font-sans text-xs uppercase tracking-[0.16em] text-mineral">Sales & technical support</p>
-              <ul className="mt-4 border-t border-hairline">
-                {[
-                  ['Explore appliance options', 'Ask us what is currently available.'],
-                  ['Arrange a repair enquiry', 'Describe the fault and the appliance that needs attention.'],
-                  ['Refrigerators & freezers', 'Ask about domestic cooling appliances and support.'],
-                ].map(([title, body]) => (
-                  <li key={title} className="border-b border-hairline py-4">
-                    <h3 className="font-display text-lg">{title}</h3>
-                    <p className="mt-1 font-sans text-sm leading-relaxed text-ink-soft">{body}</p>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6">
-                <Button onClick={() => onNavigate('contact')}>Enquire about an appliance</Button>
-              </div>
+            <div className="lg:col-span-3 lg:col-start-10">
+              <Button onClick={() => onNavigate('contact')}>Shop or enquire</Button>
+              <p className="mt-4 font-sans text-sm leading-relaxed text-mineral">Ask about current availability, product options and repair support.</p>
             </div>
           </div>
 
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
-            <article className="group lg:col-span-6">
-              <div className="overflow-hidden bg-porcelain">
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <article className="group">
+              <div className="relative overflow-hidden bg-white">
                 <Photo
-                  src="https://images.unsplash.com/photo-1722942431679-72fc53fe9707?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1600"
-                  alt="White refrigerator freezer in a bright contemporary kitchen"
-                  ratio="aspect-[5/4] sm:aspect-[4/3]"
+                  src="https://www.lg.com/content/dam/channel/wcms/ca_en/d2c-content/hs/refrigerator/ca-en-ref27-frenchdoor-lf25s6330s/gallery/2010x1334/lg-refrigerator-LF25S6330S-add-2-2010.jpg/jcr%3Acontent/renditions/thum-1600x1062.jpeg"
+                  alt="Modern stainless steel French-door refrigerator in a contemporary kitchen"
+                  ratio="aspect-[4/3]"
+                  className="transition-transform duration-500 group-hover:scale-[1.025]"
                 />
+                <span className="absolute bottom-4 left-4 bg-[#0B2D5B] px-3 py-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white">Cooling & storage</span>
               </div>
-              <div className="mt-4 flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-2xl font-light tracking-tight">Refrigerators & freezers</h3>
-                <span className="font-sans text-xs text-mineral">Core category</span>
-              </div>
+              <h3 className="mt-5 font-display text-2xl font-medium tracking-tight">Refrigerators & freezers</h3>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">Keep food and essentials properly stored with domestic cooling solutions and repair support.</p>
             </article>
-            <div className="grid gap-4 sm:grid-rows-2 lg:col-span-6">
-              <article className="grid gap-4 sm:grid-cols-2 sm:items-center">
+            <article className="group">
+              <div className="relative overflow-hidden bg-white">
                 <Photo
-                  src="https://images.unsplash.com/photo-1755657722450-26f64fbcddbd?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1200"
-                  alt="Modern laundry room with washing machines"
-                  ratio="aspect-[5/4] sm:aspect-[4/3]"
+                  src="https://cdn.mediamart.vn/images/uploads/news/202602/may-giat-say-long-ngang-coex-inverter-10-361_i21639.webp"
+                  alt="Sleek silver front-loading washing machine in a clean modern laundry room"
+                  ratio="aspect-[4/3]"
+                  className="transition-transform duration-500 group-hover:scale-[1.025]"
                 />
-                <div className="sm:py-4">
-                  <p className="font-sans text-xs uppercase tracking-[0.16em] text-mineral">Illustrative category</p>
-                  <h3 className="mt-2 font-display text-2xl font-light tracking-tight">Laundry appliances</h3>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">A visual example of the wider household appliance range. Confirm availability with our team.</p>
-                </div>
-              </article>
-              <article className="grid gap-4 border-t border-hairline pt-4 sm:grid-cols-2 sm:items-center">
+                <span className="absolute bottom-4 left-4 bg-[#0B2D5B] px-3 py-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white">Laundry care</span>
+              </div>
+              <h3 className="mt-5 font-display text-2xl font-medium tracking-tight">Washing machines</h3>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">Explore laundry appliance options and get help with faults, servicing and repairs.</p>
+            </article>
+            <article className="group">
+              <div className="relative overflow-hidden bg-white">
                 <Photo
-                  src="https://images.unsplash.com/photo-1722942434357-b879453eabcb?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=1200"
-                  alt="Contemporary kitchen with refrigerator and cooking appliances"
-                  ratio="aspect-[5/4] sm:aspect-[4/3]"
+                  src="https://cdn.marinokitchen.com/uploads/2025/09/Hisense-90cm-Freestanding-Gas-Cooker-%E2%80%93-Stainless-Steel-Electric-Ignition-4-Burner-Kitchen-Range-MarinoKitchenDubai-1.webp"
+                  alt="Stainless steel freestanding cooker in a modern fitted kitchen"
+                  ratio="aspect-[4/3]"
+                  className="transition-transform duration-500 group-hover:scale-[1.025]"
                 />
-                <div className="sm:py-4">
-                  <p className="font-sans text-xs uppercase tracking-[0.16em] text-mineral">Illustrative category</p>
-                  <h3 className="mt-2 font-display text-2xl font-light tracking-tight">Kitchen appliances</h3>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">Representative imagery only; ask us which products and services are currently offered.</p>
-                </div>
-              </article>
+                <span className="absolute bottom-4 left-4 bg-[#0B2D5B] px-3 py-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white">Kitchen essentials</span>
+              </div>
+              <h3 className="mt-5 font-display text-2xl font-medium tracking-tight">Cookers & kitchen appliances</h3>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">Ask about the household appliances that fit your kitchen and everyday needs.</p>
+            </article>
+          </div>
+
+          <div className="mt-16 grid overflow-hidden bg-[#0B2D5B] text-white lg:grid-cols-2">
+            <div className="flex flex-col justify-center px-7 py-10 sm:px-10 lg:px-14 lg:py-14">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#F7931E]">When something stops working</p>
+              <h3 className="mt-4 max-w-xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Appliance repairs you can talk to a real technician about.</h3>
+              <p className="mt-5 max-w-lg font-sans text-sm leading-relaxed text-white/75 sm:text-base">Tell us what appliance you have, what has gone wrong and what you have noticed. We’ll help you make an enquiry for the right next step.</p>
+              <div className="mt-8">
+                <Button tone="light" onClick={() => onNavigate('contact')}>Request repair support</Button>
+              </div>
             </div>
+            <Photo
+              src={IMG.technician}
+              alt="Technician carrying out careful appliance and equipment maintenance"
+              ratio="aspect-[4/3] lg:aspect-auto"
+              className="h-full min-h-[280px]"
+            />
           </div>
           <p className="mt-6 font-sans text-xs leading-relaxed text-mineral">
-            Product photographs are illustrative and do not represent confirmed stock, models, brands or pricing.
+            Product images show examples of appliance types. Contact us to confirm current stock, brands, models and service availability.
           </p>
         </Container>
       </section>
 
-      {/* 03 — PATHWAYS */}
+      {/* 04 — PATHWAYS */}
       <section aria-label="Customer pathways" className="pt-24 sm:pt-32">
         <Container>
-          <Marker n="03" label="Two ways in" />
+          <Marker n="04" label="Two ways in" />
         </Container>
         <div className="mt-10 grid lg:grid-cols-2">
           <Pathway
@@ -172,7 +213,7 @@ export default function Home(props: Props) {
       {/* 03 — INTRODUCTION */}
       <section aria-labelledby="intro-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="04" label="The company" />
+          <Marker n="05" label="The company" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
               <Heading size="lg" className="max-w-3xl">
@@ -211,7 +252,7 @@ export default function Home(props: Props) {
       {/* 04 — SERVICES */}
       <section aria-labelledby="services-title" className="bg-limestone">
         <Container className="py-24 sm:py-32">
-          <Marker n="05" label="Services" />
+          <Marker n="06" label="Services" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="services-title">Technical Solutions. Thoughtfully Delivered.</span>
@@ -263,7 +304,7 @@ export default function Home(props: Props) {
       {/* 05 — PRINCIPLES */}
       <section aria-labelledby="why-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="06" label="Why Empowered Technologies" />
+          <Marker n="07" label="Why Empowered Technologies" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <Heading size="lg" className="lg:col-span-5">
               <span id="why-title">Four principles behind every job.</span>
@@ -291,7 +332,7 @@ export default function Home(props: Props) {
       {/* 06 — PORTFOLIO */}
       <section aria-labelledby="work-title" className="bg-graphite text-ivory">
         <Container className="py-24 sm:py-32">
-          <Marker n="07" label="Projects" tone="light" />
+          <Marker n="08" label="Projects" tone="light" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="work-title">Our Work. Our Approach to Engineering.</span>
@@ -347,7 +388,7 @@ export default function Home(props: Props) {
       {/* 07 — PROCESS */}
       <section aria-labelledby="process-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="08" label="Process" />
+          <Marker n="09" label="Process" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="process-title">A clear path from first call to long-term care.</span>
@@ -363,7 +404,7 @@ export default function Home(props: Props) {
       {/* 08 — APPLICATIONS */}
       <section aria-labelledby="apps-title" className="border-t border-hairline">
         <Container className="py-24 sm:py-32">
-          <Marker n="09" label="Applications" />
+          <Marker n="10" label="Applications" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Heading size="lg">
@@ -397,7 +438,7 @@ export default function Home(props: Props) {
       {/* 09 — FAQ */}
       <section aria-labelledby="faq-title" className="border-t border-hairline">
         <Container className="py-24 sm:py-32">
-          <Marker n="10" label="Questions" />
+          <Marker n="11" label="Questions" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Heading size="lg">
@@ -416,7 +457,7 @@ export default function Home(props: Props) {
       </section>
 
       {/* 10 — CTA */}
-      <CtaBand onNavigate={onNavigate} n="11" />
+      <CtaBand onNavigate={onNavigate} n="12" />
     </SiteShell>
   )
 }
