@@ -95,7 +95,7 @@ export default function Home(props: Props) {
             <article className="group lg:col-span-6">
               <div className="overflow-hidden bg-porcelain">
                 <Photo
-                  src="https://images.unsplash.com/photo-1722942431679-72fc53fe9707?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1600"
+                  src="https://images.unsplash.com/photo-1722942431679-72fc53fe9707?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1600"
                   alt="White refrigerator freezer in a bright contemporary kitchen"
                   ratio="aspect-[5/4] sm:aspect-[4/3]"
                 />
@@ -108,7 +108,7 @@ export default function Home(props: Props) {
             <div className="grid gap-4 sm:grid-rows-2 lg:col-span-6">
               <article className="grid gap-4 sm:grid-cols-2 sm:items-center">
                 <Photo
-                  src="https://images.unsplash.com/photo-1755657722450-26f64fbcddbd?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1200"
+                  src="https://images.unsplash.com/photo-1755657722450-26f64fbcddbd?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1200"
                   alt="Modern laundry room with washing machines"
                   ratio="aspect-[5/4] sm:aspect-[4/3]"
                 />
@@ -120,7 +120,7 @@ export default function Home(props: Props) {
               </article>
               <article className="grid gap-4 border-t border-hairline pt-4 sm:grid-cols-2 sm:items-center">
                 <Photo
-                  src="https://images.unsplash.com/photo-1722942434357-b879453eabcb?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1200"
+                  src="https://images.unsplash.com/photo-1722942434357-b879453eabcb?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=1200"
                   alt="Contemporary kitchen with refrigerator and cooking appliances"
                   ratio="aspect-[5/4] sm:aspect-[4/3]"
                 />
