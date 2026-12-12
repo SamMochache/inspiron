@@ -4,8 +4,8 @@
  */
 export type Enquiry = {
   customer: 'residential' | 'commercial' | ''
-  service: 'hvac' | 'refrigeration' | 'maintenance' | 'other' | ''
-  requirement: 'installation' | 'repair' | 'servicing' | 'maintenance' | 'assessment' | 'other' | ''
+  service: 'hvac' | 'refrigeration' | 'appliances' | 'maintenance' | 'other' | ''
+  requirement: 'purchase' | 'installation' | 'repair' | 'servicing' | 'maintenance' | 'assessment' | 'other' | ''
   name: string
   company: string
   phone: string
@@ -82,8 +82,9 @@ export async function submitEnquiry(e: Enquiry, file: File | null): Promise<{ re
 
 export const LABELS = {
   customer: { residential: 'Residential', commercial: 'Commercial' },
-  service: { hvac: 'HVAC', refrigeration: 'Refrigeration', maintenance: 'Maintenance', other: 'Other' },
+  service: { hvac: 'HVAC', refrigeration: 'Refrigeration', appliances: 'Home appliances', maintenance: 'Maintenance', other: 'Other' },
   requirement: {
+    purchase: 'Buying / product enquiry',
     installation: 'Installation',
     repair: 'Repair',
     servicing: 'Servicing',

@@ -16,7 +16,7 @@ import { COMPANY, type Navigate } from '../shared/site'
 
 type Props = { state?: 'accepted' | 'backend-unavailable'; startStep?: number; onNavigate?: Navigate; customer?: 'residential' | 'commercial' | '' }
 
-const STEPS = ['Customer', 'Service', 'Requirement', 'Your details']
+const STEPS = ['Customer', 'What you need', 'Enquiry type', 'Your details']
 const EASE = [0.23, 1, 0.32, 1] as const
 
 export default function Contact(props: Props) {
@@ -66,7 +66,7 @@ export default function Contact(props: Props) {
           <aside className="lg:col-span-4">
             <Heading as="h1" size="lg">Tell us about your requirements.</Heading>
             <p className="mt-6 max-w-sm font-sans text-base leading-relaxed text-ink-soft">
-              A few structured questions help us understand the system and respond with the right next step — a call, a site assessment or a quotation.
+              Whether you’re looking to buy an appliance, arrange a repair or discuss technical services, tell us what you need and we’ll guide you through the next step.
             </p>
 
             <ol className="mt-12 hidden border-t border-hairline lg:block" aria-label="Enquiry steps">
@@ -182,7 +182,7 @@ export default function Contact(props: Props) {
                     )}
                     {step === 1 && (
                       <ChoiceGroup
-                        legend="Which service does it relate to?"
+                        legend="What are you interested in?"
                         name="service"
                         value={data.service}
                         error={errors.service}
@@ -190,6 +190,7 @@ export default function Contact(props: Props) {
                         options={[
                           ['hvac', 'HVAC', 'Air conditioning, heating, ventilation.'],
                           ['refrigeration', 'Refrigeration', 'Cold rooms, chillers, display or domestic units.'],
+                          ['appliances', 'Home appliances', 'Explore products, buying options or appliance support.'],
                           ['maintenance', 'Maintenance', 'Servicing or a maintenance plan.'],
                           ['other', 'Other', 'Not sure, or something else.'],
                         ]}
@@ -198,12 +199,14 @@ export default function Contact(props: Props) {
                     )}
                     {step === 2 && (
                       <ChoiceGroup
-                        legend="What type of requirement is it?"
+                        legend={data.service === 'appliances' ? 'What would you like help with?' : 'What type of requirement is it?'}
                         name="requirement"
                         value={data.requirement}
                         error={errors.requirement}
                         onChange={(v) => set('requirement', v as Enquiry['requirement'])}
-                        options={(Object.keys(LABELS.requirement) as (keyof typeof LABELS.requirement)[]).map((k) => [k, LABELS.requirement[k], ''])}
+                        options={(Object.keys(LABELS.requirement) as (keyof typeof LABELS.requirement)[])
+                          .filter((k) => data.service === 'appliances' ? ['purchase', 'repair', 'servicing', 'other'].includes(k) : k !== 'purchase')
+                          .map((k) => [k, LABELS.requirement[k], k === 'purchase' ? 'Ask about products, availability and buying options.' : k === 'repair' ? 'An appliance or system needs attention.' : ''])}
                         cols={3}
                       />
                     )}
@@ -230,7 +233,7 @@ export default function Contact(props: Props) {
                             <Field id="location" label="Property location" value={data.location} error={errors.location} onChange={(v) => set('location', v)} hint="Area or town is enough for now." />
                           </div>
                           <div className="sm:col-span-2">
-                            <label htmlFor="description" className="mb-2 block font-sans text-sm font-medium">Project description</label>
+                            <label htmlFor="description" className="mb-2 block font-sans text-sm font-medium">{data.service === 'appliances' ? 'What appliance are you interested in?' : 'Project description'}</label>
                             <textarea
                               id="description"
                               rows={5}
@@ -238,7 +241,7 @@ export default function Contact(props: Props) {
                               onChange={(e) => set('description', e.target.value)}
                               aria-invalid={!!errors.description}
                               aria-describedby="description-hint"
-                              placeholder="The space, the equipment involved, what is happening and any timing requirements."
+                              placeholder={data.service === 'appliances' ? 'Tell us the appliance type, whether you want to buy, repair or service it, and any preferred brand or model. We can confirm availability with you.' : 'The space, the equipment involved, what is happening and any timing requirements.'}
                               className={`w-full resize-y border bg-transparent px-4 py-3 font-sans text-[15px] outline-none transition-[border-color] duration-150 ease-out placeholder:text-mineral/80 focus:border-graphite ${errors.description ? 'border-red-800' : 'border-hairline'}`}
                             />
                             <p id="description-hint" className={`mt-1.5 font-sans text-xs ${errors.description ? 'text-red-800' : 'text-mineral'}`}>
@@ -246,7 +249,7 @@ export default function Contact(props: Props) {
                             </p>
                           </div>
                           <div className="sm:col-span-2">
-                            <span className="mb-2 block font-sans text-sm font-medium">Photograph or file (optional)</span>
+                            <span className="mb-2 block font-sans text-sm font-medium">Product photo or file (optional)</span>
                             <input
                               ref={fileRef}
                               id="attachment"
@@ -271,7 +274,7 @@ export default function Contact(props: Props) {
                             ) : (
                               <label htmlFor="attachment" className="flex cursor-pointer items-center gap-3 border border-dashed border-hairline px-4 py-4 font-sans text-sm text-ink-soft transition-[border-color] duration-150 ease-out hover:border-graphite">
                                 <Paperclip className="h-4 w-4 text-mineral" aria-hidden />
-                                Attach a photo of the unit, its rating plate or the space — JPG, PNG, HEIC, WebP or PDF, up to 10 MB
+                                Attach a product photo, model number or relevant document — JPG, PNG, HEIC, WebP or PDF, up to 10 MB
                               </label>
                             )}
                             {errors.file && <p className="mt-1.5 font-sans text-xs text-red-800">{errors.file}</p>}
