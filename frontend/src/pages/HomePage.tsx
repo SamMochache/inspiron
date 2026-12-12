@@ -65,18 +65,19 @@ export default function Home(props: Props) {
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <Heading size="lg" className="max-w-3xl">
-                <span id="appliances-title">The appliances your home depends on.</span>
+                <span id="appliances-title">Everyday essentials. Carefully chosen.</span>
               </Heading>
               <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink-soft">
-                Explore home-appliance options or get help when an appliance needs attention. Our appliance offering includes refrigerators and freezers, with sales and repair enquiries welcome.
+                From keeping food fresh to making daily routines easier, explore household appliance options and get practical help when something stops working. Refrigerators and freezers are part of our confirmed appliance focus.
               </p>
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <ul className="border-t border-hairline">
+              <p className="font-sans text-xs uppercase tracking-[0.16em] text-mineral">Sales & technical support</p>
+              <ul className="mt-4 border-t border-hairline">
                 {[
-                  ['Appliance sales', 'Ask about available household appliance options.'],
-                  ['Fault diagnosis and repairs', 'Tell us what is happening and arrange an assessment.'],
-                  ['Refrigerators and freezers', 'Support for everyday domestic cooling appliances.'],
+                  ['Explore appliance options', 'Ask us what is currently available.'],
+                  ['Arrange a repair enquiry', 'Describe the fault and the appliance that needs attention.'],
+                  ['Refrigerators & freezers', 'Ask about domestic cooling appliances and support.'],
                 ].map(([title, body]) => (
                   <li key={title} className="border-b border-hairline py-4">
                     <h3 className="font-display text-lg">{title}</h3>
@@ -89,13 +90,58 @@ export default function Home(props: Props) {
               </div>
             </div>
           </div>
+
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+            <article className="group lg:col-span-6">
+              <div className="overflow-hidden bg-porcelain">
+                <Photo
+                  src="https://images.unsplash.com/photo-1722942431679-72fc53fe9707?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1600"
+                  alt="White refrigerator freezer in a bright contemporary kitchen"
+                  ratio="aspect-[5/4] sm:aspect-[4/3]"
+                />
+              </div>
+              <div className="mt-4 flex items-baseline justify-between gap-4">
+                <h3 className="font-display text-2xl font-light tracking-tight">Refrigerators & freezers</h3>
+                <span className="font-sans text-xs text-mineral">Core category</span>
+              </div>
+            </article>
+            <div className="grid gap-4 sm:grid-rows-2 lg:col-span-6">
+              <article className="grid gap-4 sm:grid-cols-2 sm:items-center">
+                <Photo
+                  src="https://images.unsplash.com/photo-1755657722450-26f64fbcddbd?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1200"
+                  alt="Modern laundry room with washing machines"
+                  ratio="aspect-[5/4] sm:aspect-[4/3]"
+                />
+                <div className="sm:py-4">
+                  <p className="font-sans text-xs uppercase tracking-[0.16em] text-mineral">Illustrative category</p>
+                  <h3 className="mt-2 font-display text-2xl font-light tracking-tight">Laundry appliances</h3>
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">A visual example of the wider household appliance range. Confirm availability with our team.</p>
+                </div>
+              </article>
+              <article className="grid gap-4 border-t border-hairline pt-4 sm:grid-cols-2 sm:items-center">
+                <Photo
+                  src="https://images.unsplash.com/photo-1722942434357-b879453eabcb?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1200"
+                  alt="Contemporary kitchen with refrigerator and cooking appliances"
+                  ratio="aspect-[5/4] sm:aspect-[4/3]"
+                />
+                <div className="sm:py-4">
+                  <p className="font-sans text-xs uppercase tracking-[0.16em] text-mineral">Illustrative category</p>
+                  <h3 className="mt-2 font-display text-2xl font-light tracking-tight">Kitchen appliances</h3>
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">Representative imagery only; ask us which products and services are currently offered.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p className="mt-6 font-sans text-xs leading-relaxed text-mineral">
+            Product photographs are illustrative and do not represent confirmed stock, models, brands or pricing.
+          </p>
         </Container>
       </section>
 
       {/* 03 — PATHWAYS */}
       <section aria-label="Customer pathways" className="pt-24 sm:pt-32">
         <Container>
-          <Marker n="02" label="Two ways in" />
+          <Marker n="03" label="Two ways in" />
         </Container>
         <div className="mt-10 grid lg:grid-cols-2">
           <Pathway
@@ -126,7 +172,7 @@ export default function Home(props: Props) {
       {/* 03 — INTRODUCTION */}
       <section aria-labelledby="intro-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="03" label="The company" />
+          <Marker n="04" label="The company" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
               <Heading size="lg" className="max-w-3xl">
@@ -165,7 +211,7 @@ export default function Home(props: Props) {
       {/* 04 — SERVICES */}
       <section aria-labelledby="services-title" className="bg-limestone">
         <Container className="py-24 sm:py-32">
-          <Marker n="04" label="Services" />
+          <Marker n="05" label="Services" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="services-title">Technical Solutions. Thoughtfully Delivered.</span>
@@ -217,7 +263,7 @@ export default function Home(props: Props) {
       {/* 05 — PRINCIPLES */}
       <section aria-labelledby="why-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="05" label="Why Empowered Technologies" />
+          <Marker n="06" label="Why Empowered Technologies" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <Heading size="lg" className="lg:col-span-5">
               <span id="why-title">Four principles behind every job.</span>
@@ -245,7 +291,7 @@ export default function Home(props: Props) {
       {/* 06 — PORTFOLIO */}
       <section aria-labelledby="work-title" className="bg-graphite text-ivory">
         <Container className="py-24 sm:py-32">
-          <Marker n="06" label="Projects" tone="light" />
+          <Marker n="07" label="Projects" tone="light" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="work-title">Our Work. Our Approach to Engineering.</span>
@@ -301,7 +347,7 @@ export default function Home(props: Props) {
       {/* 07 — PROCESS */}
       <section aria-labelledby="process-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="07" label="Process" />
+          <Marker n="08" label="Process" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="process-title">A clear path from first call to long-term care.</span>
@@ -317,7 +363,7 @@ export default function Home(props: Props) {
       {/* 08 — APPLICATIONS */}
       <section aria-labelledby="apps-title" className="border-t border-hairline">
         <Container className="py-24 sm:py-32">
-          <Marker n="08" label="Applications" />
+          <Marker n="09" label="Applications" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Heading size="lg">
@@ -351,7 +397,7 @@ export default function Home(props: Props) {
       {/* 09 — FAQ */}
       <section aria-labelledby="faq-title" className="border-t border-hairline">
         <Container className="py-24 sm:py-32">
-          <Marker n="09" label="Questions" />
+          <Marker n="10" label="Questions" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Heading size="lg">
@@ -370,7 +416,7 @@ export default function Home(props: Props) {
       </section>
 
       {/* 10 — CTA */}
-      <CtaBand onNavigate={onNavigate} n="10" />
+      <CtaBand onNavigate={onNavigate} n="11" />
     </SiteShell>
   )
 }
