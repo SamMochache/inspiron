@@ -12,6 +12,7 @@ type Props = { heroLayout?: string; onNavigate?: Navigate }
 export default function Home(props: Props) {
   const { heroLayout, onNavigate = () => {} } = { ...(typeof args === 'undefined' ? {} : args), ...props }
   const [activeProject, setActiveProject] = useState(0)
+  const [activeCycleStep, setActiveCycleStep] = useState(0)
   const project = DEMO_PROJECTS[activeProject]
 
   return (
@@ -249,56 +250,111 @@ export default function Home(props: Props) {
             <div className="lg:col-span-8">
               <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#007BFF]">Cooling, explained</p>
               <Heading size="lg" className="mt-4 max-w-3xl">
-                <span id="cooling-explained-title">A closer look at the science behind reliable cooling.</span>
+                <span id="cooling-explained-title">What happens inside a cooling system?</span>
               </Heading>
               <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-ink-soft">
-                Short technical explainers that make the refrigeration process easier to understand — from the cooling cycle to system efficiency.
+                Explore the refrigeration cycle and discover how a system moves heat, keeps temperatures low and uses energy to do the job.
               </p>
             </div>
             <div className="lg:col-span-3 lg:col-start-10">
-              <p className="font-sans text-sm leading-relaxed text-mineral">Explore the fundamentals behind HVAC and refrigeration systems.</p>
+              <p className="font-sans text-sm leading-relaxed text-mineral">Select each stage to follow the refrigerant around the system.</p>
             </div>
           </div>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <article className="overflow-hidden bg-porcelain">
-              <div className="aspect-video bg-[#0B2D5B]">
-                <iframe
-                  className="h-full w-full"
-                  src="https://www.youtube-nocookie.com/embed/0_VGG6YIyqg"
-                  title="Refrigeration cycle explained with 3D animation"
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
+
+          <div className="mt-12 overflow-hidden border border-hairline bg-porcelain">
+            <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:p-12">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#007BFF]">01 · The refrigeration cycle</p>
+                  <span className="font-sans text-xs text-mineral">A continuous, closed loop</span>
+                </div>
+                <div className="mt-7 grid grid-cols-2 gap-3">
+                  {[
+                    { name: 'Compressor', short: '01', note: 'Raises pressure', detail: 'Low-pressure refrigerant vapour enters the compressor. Mechanical work raises its pressure and temperature, pushing it around the circuit.' },
+                    { name: 'Condenser', short: '02', note: 'Releases heat', detail: 'The hot, high-pressure refrigerant releases heat to the surrounding air or water and changes from vapour into a liquid.' },
+                    { name: 'Expansion valve', short: '03', note: 'Drops pressure', detail: 'The valve meters the refrigerant flow. Its pressure falls sharply, preparing the cold refrigerant mixture to absorb heat.' },
+                    { name: 'Evaporator', short: '04', note: 'Absorbs heat', detail: 'The cold refrigerant absorbs heat from the space or product being cooled and boils into vapour, ready to return to the compressor.' },
+                  ].map((step, index) => (
+                    <button
+                      key={step.name}
+                      type="button"
+                      onClick={() => setActiveCycleStep(index)}
+                      aria-pressed={activeCycleStep === index}
+                      className={`min-h-32 border p-4 text-left transition-colors sm:p-5 ${activeCycleStep === index ? 'border-[#007BFF] bg-[#0B2D5B] text-white' : 'border-hairline bg-white text-graphite hover:border-[#007BFF]/60'}`}
+                    >
+                      <span className={`font-sans text-[11px] font-semibold tracking-[0.16em] ${activeCycleStep === index ? 'text-[#F7931E]' : 'text-mineral'}`}>{step.short} / STAGE</span>
+                      <span className="mt-3 block font-display text-xl font-medium tracking-tight">{step.name}</span>
+                      <span className={`mt-1 block font-sans text-xs ${activeCycleStep === index ? 'text-white/70' : 'text-mineral'}`}>{step.note}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-5 flex flex-wrap items-center gap-2 font-sans text-xs text-mineral">
+                  <span className="font-semibold uppercase tracking-[0.12em]">Flow</span>
+                  <span>Compressor</span><span className="text-[#F7931E]">→</span>
+                  <span>Condenser</span><span className="text-[#F7931E]">→</span>
+                  <span>Expansion valve</span><span className="text-[#007BFF]">→</span>
+                  <span>Evaporator</span><span className="text-[#007BFF]">↺</span>
+                </div>
               </div>
-              <div className="p-6 sm:p-8">
-                <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#007BFF]">01 · The refrigeration cycle</p>
-                <h3 className="mt-3 font-display text-2xl font-medium tracking-tight">How the cooling cycle works</h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-ink-soft">Follow the refrigerant through the evaporator, compressor, condenser and expansion valve.</p>
-                <p className="mt-4 font-sans text-xs text-mineral">Video: Making Engineering Simple · YouTube</p>
+              <div className="flex flex-col justify-center border-t border-hairline pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#007BFF]">Stage {String(activeCycleStep + 1).padStart(2, '0')}</p>
+                <h3 className="mt-3 font-display text-3xl font-medium tracking-tight">
+                  {['Compression', 'Heat rejection', 'Pressure reduction', 'Heat absorption'][activeCycleStep]}
+                </h3>
+                <p className="mt-5 font-sans text-base leading-relaxed text-ink-soft">
+                  {[
+                    'Low-pressure refrigerant vapour enters the compressor. Mechanical work raises its pressure and temperature, pushing it around the circuit.',
+                    'The hot, high-pressure refrigerant releases heat to the surrounding air or water and changes from vapour into a liquid.',
+                    'The valve meters the refrigerant flow. Its pressure falls sharply, preparing the cold refrigerant mixture to absorb heat.',
+                    'The cold refrigerant absorbs heat from the space or product being cooled and boils into vapour, ready to return to the compressor.',
+                  ][activeCycleStep]}
+                </p>
+                <div className="mt-8 flex items-center gap-3">
+                  <button type="button" onClick={() => setActiveCycleStep((activeCycleStep + 3) % 4)} className="border border-hairline px-4 py-3 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-graphite hover:border-[#007BFF]">Previous</button>
+                  <button type="button" onClick={() => setActiveCycleStep((activeCycleStep + 1) % 4)} className="bg-[#0B2D5B] px-4 py-3 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#123D75]">Next stage <span className="ml-2 text-[#F7931E]">→</span></button>
+                </div>
               </div>
+            </div>
+            <div className="grid gap-5 border-t border-hairline bg-[#0B2D5B] p-6 text-white sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
+              <div>
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#F7931E]">The key idea</p>
+                <p className="mt-2 max-w-3xl font-display text-xl leading-snug sm:text-2xl">Cooling systems do not make heat disappear. They move it from one place and release it somewhere else.</p>
+              </div>
+              <span className="font-sans text-xs uppercase tracking-[0.14em] text-white/65">Heat in · Heat out</span>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <article className="border border-hairline bg-porcelain p-6 sm:p-8">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#007BFF]">02 · Understanding efficiency</p>
+              <h3 className="mt-3 font-display text-2xl font-medium tracking-tight">What does COP tell us?</h3>
+              <p className="mt-4 font-sans text-sm leading-relaxed text-ink-soft">The coefficient of performance (COP) compares the useful cooling a system delivers with the electrical energy supplied to operate it.</p>
+              <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-y border-hairline py-5 text-center">
+                <div>
+                  <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-mineral">Cooling output</span>
+                  <span className="mt-2 block font-display text-xl sm:text-2xl">Useful cooling</span>
+                </div>
+                <span className="font-display text-2xl text-[#F7931E]">÷</span>
+                <div>
+                  <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-mineral">Power input</span>
+                  <span className="mt-2 block font-display text-xl sm:text-2xl">Energy used</span>
+                </div>
+              </div>
+              <p className="mt-5 font-sans text-sm leading-relaxed text-ink-soft">A higher COP means more cooling output for each unit of energy input under the stated test conditions. Actual performance varies with system design, operating temperatures, load and maintenance.</p>
             </article>
-            <article className="overflow-hidden bg-porcelain">
-              <div className="aspect-video bg-[#0B2D5B]">
-                <iframe
-                  className="h-full w-full"
-                  src="https://www.youtube-nocookie.com/embed/jiFNkTyxZa0"
-                  title="Coefficient of performance and chiller efficiency explained"
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
+            <article className="flex flex-col justify-between bg-white p-6 sm:p-8">
+              <div>
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#007BFF]">Why it matters</p>
+                <h3 className="mt-3 font-display text-2xl font-medium tracking-tight">Good performance is engineered.</h3>
+                <p className="mt-4 font-sans text-sm leading-relaxed text-ink-soft">Correct equipment selection, clean heat exchangers, suitable airflow, sound installation and routine maintenance all contribute to dependable cooling performance.</p>
               </div>
-              <div className="p-6 sm:p-8">
-                <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#007BFF]">02 · System efficiency</p>
-                <h3 className="mt-3 font-display text-2xl font-medium tracking-tight">Understanding cooling efficiency</h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-ink-soft">A visual introduction to the coefficient of performance (COP) and how cooling output relates to power input.</p>
-                <p className="mt-4 font-sans text-xs text-mineral">Video: Zebra Learnings · YouTube</p>
+              <div className="mt-8 border-t border-hairline pt-5">
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-mineral">Explore a system for your space</p>
+                <button type="button" onClick={() => onNavigate('contact')} className="mt-3 inline-flex items-center gap-3 font-sans text-sm font-semibold text-[#0B2D5B] hover:text-[#007BFF]">Talk to our team <span className="text-[#F7931E]">→</span></button>
               </div>
             </article>
           </div>
+          <p className="mt-5 font-sans text-xs leading-relaxed text-mineral">This is a simplified introduction to a standard vapour-compression cooling cycle. System layouts and performance depend on the equipment and application.</p>
         </Container>
       </section>
 
