@@ -90,6 +90,9 @@ export default function Home(props: Props) {
             <p className="mt-10 max-w-2xl font-sans text-lg italic leading-relaxed text-white/85 sm:text-xl">
               Engineering better comfort. Building a more efficient tomorrow.
             </p>
+            <p className="mt-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+              Comfort <span className="px-2 text-[#F7931E]">·</span> Efficiency <span className="px-2 text-[#F7931E]">·</span> Reliability
+            </p>
           </div>
         </Container>
         <div className="h-2 bg-gradient-to-r from-[#007BFF] via-[#0B2D5B] to-[#F7931E]" />
@@ -179,10 +182,130 @@ export default function Home(props: Props) {
         </Container>
       </section>
 
+      {/* 04 — COMMERCIAL ICE MAKER */}
+      <section aria-labelledby="ice-maker-title" className="border-t border-hairline">
+        <Container className="py-20 sm:py-28">
+          <Marker n="04" label="Commercial ice maker solutions" />
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#007BFF]">For hospitality & food service</p>
+              <Heading size="lg" className="mt-4 max-w-xl">
+                <span id="ice-maker-title">Reliable ice. Anytime. For your business.</span>
+              </Heading>
+              <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-ink-soft">
+                Commercial ice-making solutions for businesses that depend on a consistent supply of ice. Explore the equipment and speak with our team about the right setup for your operation.
+              </p>
+              <ul className="mt-8 space-y-3 border-t border-hairline pt-6 font-sans text-sm text-ink-soft">
+                {[
+                  'High-capacity ice production',
+                  'Durable stainless-steel construction',
+                  'Efficient cooling and ice storage',
+                  'Automatic operation for everyday use',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F7931E]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <Button onClick={() => onNavigate('contact')}>Enquire about ice makers</Button>
+                <TextLink onClick={() => onNavigate('contact')}>Discuss your requirements</TextLink>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-5 lg:col-span-7">
+              <div className="overflow-hidden bg-limestone sm:col-span-3">
+                <Photo
+                  src="https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/193/19329/19329929.jpeg"
+                  alt="Commercial stainless-steel ice maker with an open ice storage bin"
+                  ratio="aspect-[4/5] sm:aspect-[4/5]"
+                />
+              </div>
+              <div className="flex flex-col gap-4 sm:col-span-2">
+                <Photo
+                  src="https://ggm.bynder.com/asset/c7590c35-a21d-49fb-85ff-6131da425fc3/JPG/EKW450FVB175FN_detail_inuse.jpg"
+                  alt="Commercial ice machine in operation with a scoop collecting ice cubes"
+                  ratio="aspect-[4/3] sm:aspect-[4/5]"
+                />
+                <div className="bg-[#0B2D5B] px-5 py-6 text-white">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#F7931E]">Ideal for</p>
+                  <p className="mt-3 font-display text-xl leading-snug">Hotels · Restaurants · Bars · Supermarkets</p>
+                  <p className="mt-3 font-sans text-xs leading-relaxed text-white/70">Tell us about your daily demand, available space and preferred ice requirements.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p className="mt-6 font-sans text-xs leading-relaxed text-mineral">
+            Equipment photography is representative. Confirm machine specifications, production capacity, stock and availability with our team.
+          </p>
+        </Container>
+      </section>
+
+      {/* 05 — COOLING EXPLAINED */}
+      <section aria-labelledby="cooling-explained-title" className="bg-limestone">
+        <Container className="py-20 sm:py-28">
+          <Marker n="05" label="Inside the technology" />
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#007BFF]">Cooling, explained</p>
+              <Heading size="lg" className="mt-4 max-w-3xl">
+                <span id="cooling-explained-title">A closer look at the science behind reliable cooling.</span>
+              </Heading>
+              <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-ink-soft">
+                Short technical explainers that make the refrigeration process easier to understand — from the cooling cycle to system efficiency.
+              </p>
+            </div>
+            <div className="lg:col-span-3 lg:col-start-10">
+              <p className="font-sans text-sm leading-relaxed text-mineral">Explore the fundamentals behind HVAC and refrigeration systems.</p>
+            </div>
+          </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <article className="overflow-hidden bg-porcelain">
+              <div className="aspect-video bg-[#0B2D5B]">
+                <iframe
+                  className="h-full w-full"
+                  src="https://www.youtube-nocookie.com/embed/0_VGG6YIyqg"
+                  title="Refrigeration cycle explained with 3D animation"
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+              <div className="p-6 sm:p-8">
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#007BFF]">01 · The refrigeration cycle</p>
+                <h3 className="mt-3 font-display text-2xl font-medium tracking-tight">How the cooling cycle works</h3>
+                <p className="mt-3 font-sans text-sm leading-relaxed text-ink-soft">Follow the refrigerant through the evaporator, compressor, condenser and expansion valve.</p>
+                <p className="mt-4 font-sans text-xs text-mineral">Video: Making Engineering Simple · YouTube</p>
+              </div>
+            </article>
+            <article className="overflow-hidden bg-porcelain">
+              <div className="aspect-video bg-[#0B2D5B]">
+                <iframe
+                  className="h-full w-full"
+                  src="https://www.youtube-nocookie.com/embed/jiFNkTyxZa0"
+                  title="Coefficient of performance and chiller efficiency explained"
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+              <div className="p-6 sm:p-8">
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#007BFF]">02 · System efficiency</p>
+                <h3 className="mt-3 font-display text-2xl font-medium tracking-tight">Understanding cooling efficiency</h3>
+                <p className="mt-3 font-sans text-sm leading-relaxed text-ink-soft">A visual introduction to the coefficient of performance (COP) and how cooling output relates to power input.</p>
+                <p className="mt-4 font-sans text-xs text-mineral">Video: Zebra Learnings · YouTube</p>
+              </div>
+            </article>
+          </div>
+        </Container>
+      </section>
+
       {/* 04 — PATHWAYS */}
       <section aria-label="Customer pathways" className="pt-24 sm:pt-32">
         <Container>
-          <Marker n="04" label="Two ways in" />
+          <Marker n="06" label="Two ways in" />
         </Container>
         <div className="mt-10 grid lg:grid-cols-2">
           <Pathway
@@ -213,7 +336,7 @@ export default function Home(props: Props) {
       {/* 03 — INTRODUCTION */}
       <section aria-labelledby="intro-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="05" label="The company" />
+          <Marker n="07" label="The company" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
               <Heading size="lg" className="max-w-3xl">
@@ -252,7 +375,7 @@ export default function Home(props: Props) {
       {/* 04 — SERVICES */}
       <section aria-labelledby="services-title" className="bg-limestone">
         <Container className="py-24 sm:py-32">
-          <Marker n="06" label="Services" />
+          <Marker n="08" label="Services" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="services-title">Technical Solutions. Thoughtfully Delivered.</span>
@@ -304,7 +427,7 @@ export default function Home(props: Props) {
       {/* 05 — PRINCIPLES */}
       <section aria-labelledby="why-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="07" label="Why Empowered Technologies" />
+          <Marker n="09" label="Why Empowered Technologies" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <Heading size="lg" className="lg:col-span-5">
               <span id="why-title">Four principles behind every job.</span>
@@ -332,7 +455,7 @@ export default function Home(props: Props) {
       {/* 06 — PORTFOLIO */}
       <section aria-labelledby="work-title" className="bg-graphite text-ivory">
         <Container className="py-24 sm:py-32">
-          <Marker n="08" label="Projects" tone="light" />
+          <Marker n="10" label="Projects" tone="light" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="work-title">Our Work. Our Approach to Engineering.</span>
@@ -388,7 +511,7 @@ export default function Home(props: Props) {
       {/* 07 — PROCESS */}
       <section aria-labelledby="process-title">
         <Container className="py-24 sm:py-32">
-          <Marker n="09" label="Process" />
+          <Marker n="11" label="Process" />
           <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Heading size="lg" className="max-w-2xl">
               <span id="process-title">A clear path from first call to long-term care.</span>
@@ -404,7 +527,7 @@ export default function Home(props: Props) {
       {/* 08 — APPLICATIONS */}
       <section aria-labelledby="apps-title" className="border-t border-hairline">
         <Container className="py-24 sm:py-32">
-          <Marker n="10" label="Applications" />
+          <Marker n="12" label="Applications" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Heading size="lg">
@@ -438,7 +561,7 @@ export default function Home(props: Props) {
       {/* 09 — FAQ */}
       <section aria-labelledby="faq-title" className="border-t border-hairline">
         <Container className="py-24 sm:py-32">
-          <Marker n="11" label="Questions" />
+          <Marker n="13" label="Questions" />
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Heading size="lg">
@@ -457,7 +580,7 @@ export default function Home(props: Props) {
       </section>
 
       {/* 10 — CTA */}
-      <CtaBand onNavigate={onNavigate} n="12" />
+      <CtaBand onNavigate={onNavigate} n="14" />
     </SiteShell>
   )
 }
