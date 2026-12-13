@@ -255,6 +255,14 @@ export default function Home(props: Props) {
               <p className="mt-5 max-w-2xl font-sans text-base leading-relaxed text-ink-soft">
                 Explore the refrigeration cycle and discover how a system moves heat, keeps temperatures low and uses energy to do the job.
               </p>
+              <a
+                href="https://invideo.io/@sams-worksp-c5222245/empowered-technologies-refrigeration-equipment-showcase/exports/ffa4e130-1cee-4103-b453-5f9b31143f8a"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-3 border-b border-[#0B2D5B]/30 pb-2 font-sans text-sm font-semibold text-[#0B2D5B] transition-colors hover:border-[#007BFF] hover:text-[#007BFF]"
+              >
+                Watch the 20-second equipment showcase <span aria-hidden="true" className="text-[#F7931E]">↗</span>
+              </a>
             </div>
             <div className="lg:col-span-3 lg:col-start-10">
               <p className="font-sans text-sm leading-relaxed text-mineral">Select each stage to follow the refrigerant around the system.</p>
